@@ -7,9 +7,14 @@
 <meta name="theme-color" content="#17152f">
 <title>Aadesh Photo Studio</title>
 <style>
-:root{--a:#9b5cff;--b:#ff6eb4;--bg:#111126}
+:root{--a:#9b5cff;--b:#ff6eb4}
 *{box-sizing:border-box}
-body{margin:0;padding:env(safe-area-inset-top) 14px 30px;background:radial-gradient(at 0 0,#48216f,transparent 45%),linear-gradient(145deg,#111126,#201338,#101d34);color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{
+ margin:0;padding:env(safe-area-inset-top) 14px 30px;
+ background:radial-gradient(at 0 0,#48216f,transparent 45%),
+ linear-gradient(145deg,#111126,#201338,#101d34);
+ color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif
+}
 main{max-width:700px;margin:auto}
 header{padding:25px 5px}
 h1{font-size:25px;margin:0}
@@ -23,7 +28,7 @@ button{cursor:pointer}
 button.primary{background:linear-gradient(110deg,var(--a),var(--b));border:0}
 button:disabled{opacity:.4}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.preset{padding:14px 8px;text-align:left}
+.preset{text-align:left;padding:14px 8px}
 .preset.active{border:2px solid #d9a5ff;background:#9b5cff50}
 .row{display:flex;justify-content:space-between;margin:16px 0 7px;font-size:13px}
 output{color:#e1c7ff}
@@ -35,6 +40,7 @@ canvas{width:100%;height:auto;max-height:60vh;object-fit:contain;border-radius:1
 select{width:100%;margin-top:8px}
 textarea{width:100%;height:85px;background:#111126;color:white;border:1px solid #ffffff30;border-radius:12px;padding:12px}
 .note{font-size:12px;line-height:1.6;color:#d4cce5}
+.status{padding:12px;background:#ffffff10;border-radius:12px;font-size:12px;margin-top:12px}
 footer{text-align:center;color:#aaa;font-size:11px;padding:20px}
 </style>
 </head>
@@ -42,17 +48,18 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:20px}
 <main>
 <header>
 <h1>✦ Aadesh Photo Studio</h1>
-<div class="sub">Your pocket creative studio · Free Edition</div>
+<div class="sub">Your Pocket Creative Studio · Free Edition</div>
 </header>
 
 <section class="card">
-<div class="head">📷 Upload Photo</div>
+<div class="head">📷 Upload Your Photo</div>
 <label class="upload" for="photo">
 <div style="font-size:32px">＋</div>
 <strong>Choose from iPhone Photos</strong>
-<p class="muted">Select JPG, PNG or WebP</p>
+<p class="muted">Select an image from your gallery</p>
 </label>
 <input type="file" id="photo" accept="image/*">
+
 <div id="preview">
 <canvas id="canvas"></canvas>
 <div class="actions">
@@ -60,16 +67,16 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:20px}
 <button id="reset">Reset</button>
 </div>
 <div class="actions">
-<button class="primary" id="photos">Save to Photos</button>
-<button class="primary" id="files">Save to Files</button>
+<button class="primary" id="savePhotos">Save / Share Photo</button>
+<button class="primary" id="saveFiles">Save to Files</button>
 </div>
-<p class="note" id="status">Your edited photo will be prepared for sharing.</p>
+<div class="status" id="status">Your edited photo will appear here.</div>
 </div>
-<p class="muted" id="info">Your photos are processed locally on your device.</p>
+<p class="muted" id="info">Your photo stays on your device while editing.</p>
 </section>
 
 <section class="card">
-<div class="head">🎨 Creative Looks</div>
+<div class="head">🎨 Select Your Style</div>
 <div class="grid" id="presets">
 <button class="preset active" data-p="original">Original</button>
 <button class="preset" data-p="cinematic">🎬 Cinematic</button>
@@ -80,30 +87,38 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:20px}
 <button class="preset" data-p="vivid">🌈 Vivid</button>
 <button class="preset" data-p="soft">✨ Soft Portrait</button>
 </div>
+<button class="primary" id="generate" style="width:100%;margin-top:16px;padding:16px">
+✨ GENERATE EDITED PHOTO
+</button>
+<p class="muted">Select a style, then press Generate to apply it.</p>
 </section>
 
 <section class="card">
-<div class="head">⚙️ Professional Adjustments</div>
-<div id="controls">
+<div class="head">⚙️ Fine Adjustments</div>
 <div class="row"><label>Brightness</label><output id="brightnessVal">100</output></div>
 <input id="brightness" type="range" min="50" max="160" value="100">
+
 <div class="row"><label>Contrast</label><output id="contrastVal">100</output></div>
 <input id="contrast" type="range" min="50" max="180" value="100">
+
 <div class="row"><label>Saturation</label><output id="saturationVal">100</output></div>
 <input id="saturation" type="range" min="0" max="200" value="100">
+
 <div class="row"><label>Warmth</label><output id="warmthVal">0</output></div>
 <input id="warmth" type="range" min="-50" max="50" value="0">
+
 <div class="row"><label>Soft Focus</label><output id="blurVal">0</output></div>
 <input id="blur" type="range" min="0" max="4" step=".5" value="0">
+
 <div class="row"><label>Vignette</label><output id="vignetteVal">0</output></div>
 <input id="vignette" type="range" min="0" max="100" value="0">
-</div>
-<div class="head" style="margin-top:22px">✂️ Crop Format</div>
+
+<div class="head" style="margin-top:20px">✂️ Crop Format</div>
 <select id="crop">
 <option value="original">Original Size</option>
 <option value="1">Square 1:1</option>
-<option value="0.8">Portrait 4:5</option>
-<option value="0.5625">Story 9:16</option>
+<option value=".8">Portrait 4:5</option>
+<option value=".5625">Story 9:16</option>
 <option value="1.7778">Landscape 16:9</option>
 </select>
 <div class="actions">
@@ -113,15 +128,13 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:20px}
 </section>
 
 <section class="card">
-<div class="head">✨ Prompt Studio</div>
-<textarea id="prompt" placeholder="Describe your desired photo style..."></textarea>
-<div class="actions">
-<button class="primary" id="copy">Copy Prompt</button>
-</div>
-<p class="note">Prompts are for your reference or use with an external AI editor. This free edition performs local edits without AI generation.</p>
+<div class="head">✨ Creative Prompt Notes</div>
+<textarea id="prompt" placeholder="Write your preferred editing style or notes..."></textarea>
+<button class="primary" id="copy" style="width:100%;margin-top:10px">Copy Notes</button>
+<p class="note">This version uses local photo effects. It does not send your photo to an AI service.</p>
 </section>
 
-<footer>Aadesh Photo Studio · Free Local Photo Editor</footer>
+<footer>Aadesh Photo Studio · Free Edition · Made for iPhone</footer>
 </main>
 
 <script>
@@ -129,216 +142,281 @@ const $=id=>document.getElementById(id);
 const canvas=$('canvas');
 const ctx=canvas.getContext('2d');
 
-let img=null,rotation=0,flip=false,original=false;
+let img=null;
+let rotation=0;
+let flip=false;
+let showOriginal=false;
+let generated=false;
 let preset='original';
 
 const defaults={
-brightness:100,contrast:100,saturation:100,
-warmth:0,blur:0,vignette:0
+ brightness:100,contrast:100,saturation:100,
+ warmth:0,blur:0,vignette:0
 };
 
 const looks={
-original:{},
-cinematic:{brightness:94,contrast:125,saturation:80,warmth:9},
-hollywood:{brightness:105,contrast:135,saturation:115,warmth:12},
-warm:{brightness:108,contrast:108,saturation:115,warmth:25},
-cool:{brightness:105,contrast:115,saturation:95,warmth:-25},
-bw:{brightness:102,contrast:125,saturation:0,warmth:0},
-vivid:{brightness:105,contrast:115,saturation:150,warmth:4},
-soft:{brightness:110,contrast:95,saturation:105,warmth:10,blur:.5}
+ original:{},
+ cinematic:{brightness:94,contrast:125,saturation:80,warmth:9,vignette:25},
+ hollywood:{brightness:105,contrast:135,saturation:115,warmth:12,vignette:20},
+ warm:{brightness:108,contrast:108,saturation:115,warmth:25,vignette:10},
+ cool:{brightness:105,contrast:115,saturation:95,warmth:-25,vignette:10},
+ bw:{brightness:102,contrast:125,saturation:0,warmth:0,vignette:20},
+ vivid:{brightness:105,contrast:115,saturation:150,warmth:4,vignette:0},
+ soft:{brightness:110,contrast:95,saturation:105,warmth:10,blur:.5,vignette:5}
 };
 
-function getValues(){
-let v={};
-Object.keys(defaults).forEach(k=>v[k]=Number($(k).value));
-return v;
+function values(){
+ const v={};
+ Object.keys(defaults).forEach(k=>v[k]=Number($(k).value));
+ return v;
 }
 
-function draw(){
-if(!img)return;
+function render(){
+ if(!img)return;
 
-const v=getValues();
-const ratio=$('crop').value;
-let w=img.naturalWidth,h=img.naturalHeight;
+ const v=values();
+ const ratio=$('crop').value;
 
-if(ratio!=='original'){
-const r=Number(ratio);
-if(w/h>r)w=h*r;
-else h=w/r;
+ let sw=img.naturalWidth,sh=img.naturalHeight;
+ let w=sw,h=sh;
+
+ if(ratio!=='original'){
+  const r=Number(ratio);
+  if(w/h>r)w=h*r;
+  else h=w/r;
+ }
+
+ const sx=(sw-w)/2,sy=(sh-h)/2;
+ const rotated=rotation%180!==0;
+ const cw=rotated?h:w;
+ const ch=rotated?w:h;
+ const scale=Math.min(1,1800/Math.max(cw,ch));
+
+ canvas.width=Math.max(1,Math.round(cw*scale));
+ canvas.height=Math.max(1,Math.round(ch*scale));
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.save();
+ ctx.translate(canvas.width/2,canvas.height/2);
+ ctx.rotate(rotation*Math.PI/180);
+ ctx.scale(flip?-1:1,1);
+
+ if(showOriginal){
+  ctx.filter='none';
+ }else{
+  ctx.filter=`brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturation}%) blur(${v.blur}px)`;
+ }
+
+ ctx.drawImage(img,sx,sy,w,h,-w*scale/2,-h*scale/2,w*scale,h*scale);
+ ctx.restore();
+ ctx.filter='none';
+
+ if(!showOriginal && v.warmth!==0){
+  ctx.save();
+  ctx.globalCompositeOperation='soft-light';
+  ctx.fillStyle=v.warmth>0?
+   `rgba(255,145,45,${Math.abs(v.warmth)/180})`:
+   `rgba(45,130,255,${Math.abs(v.warmth)/180})`;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.restore();
+ }
+
+ if(!showOriginal && v.vignette>0){
+  const g=ctx.createRadialGradient(
+   canvas.width/2,canvas.height/2,canvas.width*.15,
+   canvas.width/2,canvas.height/2,Math.max(canvas.width,canvas.height)*.72
+  );
+  g.addColorStop(0,'rgba(0,0,0,0)');
+  g.addColorStop(1,`rgba(0,0,0,${v.vignette/110})`);
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+ }
 }
 
-let sw=img.naturalWidth,sh=img.naturalHeight;
-let sx=(sw-w)/2,sy=(sh-h)/2;
-
-let cw=rotation%180? h:w;
-let ch=rotation%180? w:h;
-const scale=Math.min(1,1800/Math.max(cw,ch));
-canvas.width=Math.round(cw*scale);
-canvas.height=Math.round(ch*scale);
-
-ctx.save();
-ctx.translate(canvas.width/2,canvas.height/2);
-ctx.rotate(rotation*Math.PI/180);
-ctx.scale(flip?-1:1,1);
-
-if(original){
-ctx.filter='none';
-}else{
-ctx.filter=`brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturation}%) blur(${v.blur}px)`;
-}
-
-ctx.drawImage(img,sx,sy,w,h,-w*scale/2,-h*scale/2,w*scale,h*scale);
-ctx.restore();
-ctx.filter='none';
-
-if(!original&&!canvas.width===0){
-if(v.warmth!==0){
-ctx.save();
-ctx.globalCompositeOperation='soft-light';
-ctx.fillStyle=v.warmth>0?
-`rgba(255,145,45,${v.warmth/180})`:
-`rgba(45,130,255,${Math.abs(v.warmth)/180})`;
-ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.restore();
-}
-
-if(v.vignette>0){
-const g=ctx.createRadialGradient(
-canvas.width/2,canvas.height/2,
-canvas.width*.15,
-canvas.width/2,canvas.height/2,
-canvas.width*.72
-);
-g.addColorStop(0,'transparent');
-g.addColorStop(1,`rgba(0,0,0,${v.vignette/130})`);
-ctx.fillStyle=g;
-ctx.fillRect(0,0,canvas.width,canvas.height);
-}
-}
+function updateStatus(t){
+ $('status').textContent=t;
 }
 
 function reset(){
-Object.keys(defaults).forEach(k=>{
-$(k).value=defaults[k];
-$(k+'Val').textContent=defaults[k];
-});
-$('crop').value='original';
-rotation=0;flip=false;preset='original';
-original=false;
-document.querySelectorAll('.preset').forEach(b=>
-b.classList.toggle('active',b.dataset.p==='original'));
-draw();
+ Object.keys(defaults).forEach(k=>{
+  $(k).value=defaults[k];
+  $(k+'Val').textContent=defaults[k];
+ });
+ $('crop').value='original';
+ rotation=0;
+ flip=false;
+ showOriginal=false;
+ generated=false;
+ preset='original';
+ document.querySelectorAll('.preset').forEach(b=>{
+  b.classList.toggle('active',b.dataset.p==='original');
+ });
+ $('compare').textContent='Show Original';
+ updateStatus('Ready for editing. Select a style and press Generate.');
+ render();
 }
 
 $('photo').addEventListener('change',e=>{
-const f=e.target.files[0];
-if(!f)return;
-if(!f.type.startsWith('image/'))return alert('Choose an image.');
-const url=URL.createObjectURL(f);
-const next=new Image();
-next.onload=()=>{
-img=next;
-$('preview').style.display='block';
-$('info').textContent=f.name+' · '+img.naturalWidth+' × '+img.naturalHeight;
-reset();
-URL.revokeObjectURL(url);
-};
-next.onerror=()=>alert('Could not load this image.');
-next.src=url;
-});
-
-Object.keys(defaults).forEach(k=>{
-$(k).addEventListener('input',()=>{
-$(k+'Val').textContent=$(k).value;
-original=false;
-$('compare').textContent='Show Original';
-draw();
-});
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/')){
+  alert('Please choose an image.');
+  return;
+ }
+ const url=URL.createObjectURL(file);
+ const next=new Image();
+ next.onload=()=>{
+  img=next;
+  $('preview').style.display='block';
+  $('info').textContent=file.name+' · '+img.naturalWidth+' × '+img.naturalHeight;
+  reset();
+  URL.revokeObjectURL(url);
+ };
+ next.onerror=()=>{
+  URL.revokeObjectURL(url);
+  alert('Unable to load image. Try another photo.');
+ };
+ next.src=url;
 });
 
 document.querySelectorAll('.preset').forEach(b=>{
-b.addEventListener('click',()=>{
-preset=b.dataset.p;
-resetPreset();
-});
+ b.addEventListener('click',()=>{
+  preset=b.dataset.p;
+  const p=looks[preset];
+  Object.keys(defaults).forEach(k=>{
+   $(k).value=p[k]??defaults[k];
+   $(k+'Val').textContent=$(k).value;
+  });
+  showOriginal=false;
+  generated=false;
+  $('compare').textContent='Show Original';
+  document.querySelectorAll('.preset').forEach(x=>{
+   x.classList.toggle('active',x===b);
+  });
+  if(img)render();
+  updateStatus('Style selected: '+preset+'. Press Generate Edited Photo.');
+ });
 });
 
-function resetPreset(){
-const p=looks[preset];
 Object.keys(defaults).forEach(k=>{
-$(k).value=p[k]??defaults[k];
-$(k+'Val').textContent=$(k).value;
+ $(k).addEventListener('input',()=>{
+  $(k+'Val').textContent=$(k).value;
+  showOriginal=false;
+  generated=false;
+  $('compare').textContent='Show Original';
+  if(img)render();
+  updateStatus('Adjustment changed. Press Generate to finish your edit.');
+ });
 });
-original=false;
-$('compare').textContent='Show Original';
-document.querySelectorAll('.preset').forEach(b=>
-b.classList.toggle('active',b.dataset.p===preset));
-draw();
-}
 
-$('crop').onchange=()=>{original=false;draw()};
-$('rotate').onclick=()=>{rotation=(rotation+90)%360;original=false;draw()};
-$('flip').onclick=()=>{flip=!flip;original=false;draw()};
-$('reset').onclick=reset;
-
-$('compare').onclick=()=>{
-if(!img)return;
-original=!original;
-$('compare').textContent=original?'Show Edited':'Show Original';
-draw();
+$('generate').onclick=()=>{
+ if(!img){
+  alert('Please upload a photo first.');
+  return;
+ }
+ showOriginal=false;
+ render();
+ generated=true;
+ $('compare').textContent='Show Original';
+ updateStatus('✓ Your edited photo is ready! You can now save it.');
+ $('preview').scrollIntoView({behavior:'smooth',block:'center'});
 };
 
-async function saveImage(destination){
-if(!img)return alert('Upload a photo first.');
+$('compare').onclick=()=>{
+ if(!img)return;
+ showOriginal=!showOriginal;
+ $('compare').textContent=showOriginal?'Show Edited':'Show Original';
+ render();
+};
 
-$('status').textContent='Preparing your edited photo...';
+$('reset').onclick=()=>{
+ if(img)reset();
+};
 
-canvas.toBlob(async blob=>{
-if(!blob){
-$('status').textContent='Could not export image.';
-return;
+$('rotate').onclick=()=>{
+ if(!img)return alert('Upload a photo first.');
+ rotation=(rotation+90)%360;
+ generated=false;
+ render();
+};
+
+$('flip').onclick=()=>{
+ if(!img)return alert('Upload a photo first.');
+ flip=!flip;
+ generated=false;
+ render();
+};
+
+$('crop').onchange=()=>{
+ if(!img)return;
+ generated=false;
+ render();
+};
+
+async function savePhoto(){
+ if(!img){
+  alert('Upload a photo first.');
+  return;
+ }
+ if(!generated){
+  alert('Please press Generate Edited Photo first.');
+  return;
+ }
+
+ updateStatus('Preparing your image...');
+
+ canvas.toBlob(async blob=>{
+  if(!blob){
+   updateStatus('Export failed. Please try again.');
+   return;
+  }
+
+  const file=new File([blob],'aadesh-photo-studio.jpg',{
+   type:'image/jpeg'
+  });
+
+  try{
+   if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    await navigator.share({
+     files:[file],
+     title:'Aadesh Photo Studio',
+     text:'Edited with Aadesh Photo Studio'
+    });
+    updateStatus('Share menu opened. Choose Save Image or Save to Files.');
+   }else{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='aadesh-photo-studio.jpg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    updateStatus('Download started. Open the downloaded image to save or share it.');
+   }
+  }catch(err){
+   if(err.name==='AbortError'){
+    updateStatus('Save cancelled. Your edited preview is still available.');
+   }else{
+    updateStatus('Could not save. Please try again.');
+   }
+  }
+ },'image/jpeg',.95);
 }
 
-const file=new File([blob],'aadesh-photo-studio.jpg',{type:'image/jpeg'});
-
-try{
-if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-await navigator.share({
-files:[file],
-title:'Aadesh Photo Studio',
-text:'My edited photo'
-});
-$('status').textContent='Share sheet opened. Choose Save Image or Save to Files.';
-}else{
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='aadesh-photo-studio.jpg';
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-$('status').textContent='Image downloaded. Open it and use the Share option to save.';
-}
-}catch(e){
-if(e.name!=='AbortError'){
-$('status').textContent='Save was not completed. Try again.';
-}
-}
-},'image/jpeg',.95);
-}
-
-$('photos').onclick=()=>saveImage('photos');
-$('files').onclick=()=>saveImage('files');
+$('savePhotos').onclick=savePhoto;
+$('saveFiles').onclick=savePhoto;
 
 $('copy').onclick=async()=>{
-const t=$('prompt').value.trim();
-if(!t)return alert('Write a prompt first.');
-try{
-await navigator.clipboard.writeText(t);
-alert('Prompt copied!');
-}catch(e){
-$('prompt').select();
-alert('Select and copy the prompt.');
-}
+ const t=$('prompt').value.trim();
+ if(!t)return alert('Write some notes first.');
+ try{
+  await navigator.clipboard.writeText(t);
+  alert('Notes copied!');
+ }catch(e){
+  $('prompt').select();
+  alert('Select and copy your notes.');
+ }
 };
 </script>
 </body>

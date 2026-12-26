@@ -1,104 +1,345 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17152f">
 <title>Aadesh Photo Studio</title>
 <style>
-:root{--bg:#111126;--panel:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--txt:#f8f7ff;--muted:#c2bfd9;--a:#9b5cff;--b:#ff6eb4;--c:#5edbdf}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0% 0%,#48216f 0,transparent 42%),radial-gradient(ellipse at 100% 10%,#173f68 0,transparent 38%),linear-gradient(145deg,#111126,#201338 55%,#101d34);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom))}
-header{padding:22px 4px 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--a),var(--b),var(--c));display:grid;place-items:center;font-size:23px;box-shadow:0 8px 28px #9b5cff55}h1{font-size:23px;margin:0;letter-spacing:-.5px}.sub{font-size:12px;color:var(--muted);margin-top:4px}.tag{margin-top:16px;display:inline-block;padding:7px 11px;border:1px solid var(--line);border-radius:99px;color:#e7d8ff;font-size:11px;background:#ffffff0b}
-main{max-width:720px;margin:auto}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;backdrop-filter:blur(16px);box-shadow:0 10px 32px #0002}.head{font-weight:700;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.upload{border:1.5px dashed #c9a8ff80;border-radius:18px;padding:22px 12px;text-align:center;background:#ffffff08}.upload strong{display:block;margin:8px 0 4px}.btn{border:0;border-radius:14px;padding:12px 15px;font-weight:700;color:white;background:linear-gradient(110deg,var(--a),var(--b));font-size:13px;cursor:pointer}.btn.secondary{background:#ffffff14;border:1px solid var(--line);color:#fff}.btn.cyan{background:linear-gradient(110deg,#397dd8,#21b7b7)}.btn:disabled{opacity:.45}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input[type=file]{display:none}#previewWrap{display:none;margin-top:14px;position:relative;text-align:center}canvas{max-width:100%;height:auto;border-radius:15px;background:#080813;display:block;margin:auto;max-height:58vh;object-fit:contain}.pill{font-size:10px;color:#d8c9ff;background:#ffffff12;border:1px solid var(--line);border-radius:99px;padding:5px 8px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 7px}.row label{font-size:13px;color:#eee}.row output{font-size:12px;color:#d9c4ff;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#c08aff}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.preset{padding:12px 9px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#ffffff0b;color:white;font-size:12px}.preset b{display:block;margin-bottom:4px}.preset.active{border-color:#d3a3ff;background:#9b5cff35}.textarea{width:100%;min-height:92px;resize:vertical;border-radius:14px;padding:12px;background:#09091b88;color:white;border:1px solid var(--line);font:14px/1.5 inherit;outline:none}.promptitem{padding:10px 12px;border-radius:13px;background:#ffffff0b;border:1px solid var(--line);margin:7px 0;font-size:12px;line-height:1.4}.promptitem button{float:right;padding:6px 9px;font-size:10px}.footer{text-align:center;color:#a9a4c4;font-size:10px;padding:14px}.note{border-left:3px solid #d28cff;padding:10px 12px;background:#ffffff09;border-radius:0 12px 12px 0;color:#d7d2e9;font-size:12px;line-height:1.5}.hide{display:none!important}
+:root{--a:#9b5cff;--b:#ff6eb4;--bg:#111126}
+*{box-sizing:border-box}
+body{margin:0;padding:env(safe-area-inset-top) 14px 30px;background:radial-gradient(at 0 0,#48216f,transparent 45%),linear-gradient(145deg,#111126,#201338,#101d34);color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:700px;margin:auto}
+header{padding:25px 5px}
+h1{font-size:25px;margin:0}
+.sub,.muted{color:#c2bfd9;font-size:12px}
+.card{background:#ffffff10;border:1px solid #ffffff25;border-radius:20px;padding:16px;margin:13px 0}
+.head{font-weight:bold;margin-bottom:14px}
+.upload{display:block;padding:25px;text-align:center;border:2px dashed #b88aff;border-radius:16px}
+input[type=file]{display:none}
+button,select{border:1px solid #ffffff30;border-radius:12px;padding:12px;color:white;background:#ffffff18;font-weight:600;font-size:13px}
+button{cursor:pointer}
+button.primary{background:linear-gradient(110deg,var(--a),var(--b));border:0}
+button:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.preset{padding:14px 8px;text-align:left}
+.preset.active{border:2px solid #d9a5ff;background:#9b5cff50}
+.row{display:flex;justify-content:space-between;margin:16px 0 7px;font-size:13px}
+output{color:#e1c7ff}
+input[type=range]{width:100%;accent-color:#c08aff}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions button{flex:1}
+canvas{width:100%;height:auto;max-height:60vh;object-fit:contain;border-radius:14px;background:#080813}
+#preview{display:none;margin-top:15px}
+select{width:100%;margin-top:8px}
+textarea{width:100%;height:85px;background:#111126;color:white;border:1px solid #ffffff30;border-radius:12px;padding:12px}
+.note{font-size:12px;line-height:1.6;color:#d4cce5}
+footer{text-align:center;color:#aaa;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
 <main>
 <header>
- <div class="brand"><div class="logo">✦</div><div><h1>Aadesh Photo Studio</h1><div class="sub">Your pocket creative studio</div></div></div>
- <div class="tag">✧ MOBILE EDITOR · FREE LOCAL TOOLS</div>
+<h1>✦ Aadesh Photo Studio</h1>
+<div class="sub">Your pocket creative studio · Free Edition</div>
 </header>
 
 <section class="card">
- <div class="head">📷 Upload your photo</div>
- <label class="upload" for="fileInput"><div style="font-size:30px">＋</div><strong>Choose from Photos</strong><span class="muted">Select an image from your iPhone gallery</span></label>
- <input id="fileInput" type="file" accept="image/*">
- <div id="previewWrap"><canvas id="canvas"></canvas><div class="actions" style="justify-content:center"><button class="btn secondary" id="resetBtn">Reset edits</button><button class="btn" id="downloadBtn">↓ Save image</button></div></div>
- <p class="muted" id="fileInfo">Your photo stays in this browser for local editing.</p>
+<div class="head">📷 Upload Photo</div>
+<label class="upload" for="photo">
+<div style="font-size:32px">＋</div>
+<strong>Choose from iPhone Photos</strong>
+<p class="muted">Select JPG, PNG or WebP</p>
+</label>
+<input type="file" id="photo" accept="image/*">
+<div id="preview">
+<canvas id="canvas"></canvas>
+<div class="actions">
+<button id="compare">Show Original</button>
+<button id="reset">Reset</button>
+</div>
+<div class="actions">
+<button class="primary" id="photos">Save to Photos</button>
+<button class="primary" id="files">Save to Files</button>
+</div>
+<p class="note" id="status">Your edited photo will be prepared for sharing.</p>
+</div>
+<p class="muted" id="info">Your photos are processed locally on your device.</p>
 </section>
 
 <section class="card">
- <div class="head">🎨 One-tap looks</div>
- <div class="grid" id="presets">
-  <button class="preset active" data-preset="original"><b>Original</b><span class="muted">Natural image</span></button>
-  <button class="preset" data-preset="cinematic"><b>🎬 Cinematic</b><span class="muted">Moody contrast</span></button>
-  <button class="preset" data-preset="warm"><b>🌅 Warm glow</b><span class="muted">Golden warmth</span></button>
-  <button class="preset" data-preset="cool"><b>🧊 Cool tone</b><span class="muted">Clean blue tint</span></button>
-  <button class="preset" data-preset="bw"><b>◐ B&W</b><span class="muted">Classic monochrome</span></button>
-  <button class="preset" data-preset="vivid"><b>🌈 Vivid</b><span class="muted">Rich colors</span></button>
- </div>
+<div class="head">🎨 Creative Looks</div>
+<div class="grid" id="presets">
+<button class="preset active" data-p="original">Original</button>
+<button class="preset" data-p="cinematic">🎬 Cinematic</button>
+<button class="preset" data-p="hollywood">🎥 Hollywood</button>
+<button class="preset" data-p="warm">🌅 Golden Hour</button>
+<button class="preset" data-p="cool">🧊 Cool Tone</button>
+<button class="preset" data-p="bw">◐ Black & White</button>
+<button class="preset" data-p="vivid">🌈 Vivid</button>
+<button class="preset" data-p="soft">✨ Soft Portrait</button>
+</div>
 </section>
 
 <section class="card">
- <div class="head">⚙️ Fine adjustments</div>
- <div class="row"><label for="brightness">Brightness</label><output id="brightnessVal">100%</output></div><input id="brightness" type="range" min="50" max="160" value="100">
- <div class="row"><label for="contrast">Contrast</label><output id="contrastVal">100%</output></div><input id="contrast" type="range" min="50" max="180" value="100">
- <div class="row"><label for="saturate">Saturation</label><output id="saturateVal">100%</output></div><input id="saturate" type="range" min="0" max="200" value="100">
- <div class="row"><label for="warmth">Warmth</label><output id="warmthVal">0</output></div><input id="warmth" type="range" min="-50" max="50" value="0">
- <div class="row"><label for="blur">Soft focus</label><output id="blurVal">0px</output></div><input id="blur" type="range" min="0" max="4" step=".5" value="0">
- <div class="actions"><button class="btn secondary" id="flipBtn">↔ Flip</button><button class="btn secondary" id="rotateBtn">↻ Rotate</button></div>
+<div class="head">⚙️ Professional Adjustments</div>
+<div id="controls">
+<div class="row"><label>Brightness</label><output id="brightnessVal">100</output></div>
+<input id="brightness" type="range" min="50" max="160" value="100">
+<div class="row"><label>Contrast</label><output id="contrastVal">100</output></div>
+<input id="contrast" type="range" min="50" max="180" value="100">
+<div class="row"><label>Saturation</label><output id="saturationVal">100</output></div>
+<input id="saturation" type="range" min="0" max="200" value="100">
+<div class="row"><label>Warmth</label><output id="warmthVal">0</output></div>
+<input id="warmth" type="range" min="-50" max="50" value="0">
+<div class="row"><label>Soft Focus</label><output id="blurVal">0</output></div>
+<input id="blur" type="range" min="0" max="4" step=".5" value="0">
+<div class="row"><label>Vignette</label><output id="vignetteVal">0</output></div>
+<input id="vignette" type="range" min="0" max="100" value="0">
+</div>
+<div class="head" style="margin-top:22px">✂️ Crop Format</div>
+<select id="crop">
+<option value="original">Original Size</option>
+<option value="1">Square 1:1</option>
+<option value="0.8">Portrait 4:5</option>
+<option value="0.5625">Story 9:16</option>
+<option value="1.7778">Landscape 16:9</option>
+</select>
+<div class="actions">
+<button id="flip">↔ Flip</button>
+<button id="rotate">↻ Rotate</button>
+</div>
 </section>
 
 <section class="card">
- <div class="head">✨ AI prompt studio</div>
- <p class="muted">Write what you want ChatGPT to change. This app prepares your prompt; you upload the photo manually in ChatGPT Free.</p>
- <textarea class="textarea" id="prompt" placeholder="Example: Give this photo a cinematic golden-hour look, keep my face and identity natural, improve lighting and background..."></textarea>
- <div class="actions"><button class="btn" id="copyPrompt">Copy AI prompt</button><button class="btn cyan" id="openChatGPT">Open ChatGPT ↗</button></div>
- <div class="note" style="margin-top:12px">For AI editing: copy your prompt, open ChatGPT, attach the original photo from your gallery, paste the prompt, and ask it to edit the image. AI usage limits may apply.</div>
+<div class="head">✨ Prompt Studio</div>
+<textarea id="prompt" placeholder="Describe your desired photo style..."></textarea>
+<div class="actions">
+<button class="primary" id="copy">Copy Prompt</button>
+</div>
+<p class="note">Prompts are for your reference or use with an external AI editor. This free edition performs local edits without AI generation.</p>
 </section>
 
-<section class="card">
- <div class="head">📚 Ready-made prompts</div>
- <div id="promptLibrary">
-  <div class="promptitem">🎬 <b>Hollywood cinematic</b><button class="btn secondary" data-copy="Transform this photo into a cinematic Hollywood-style portrait. Use dramatic but natural lighting, rich film color grading, subtle depth of field, and preserve the person's identity and facial features.">Use</button><br><span class="muted">Film-style lighting and color grade</span></div>
-  <div class="promptitem">🌇 <b>Golden hour portrait</b><button class="btn secondary" data-copy="Edit this photo with soft golden-hour sunlight, warm natural highlights, balanced shadows, and a beautiful realistic background. Preserve the person's identity and natural features.">Use</button><br><span class="muted">Warm sunset glow</span></div>
-  <div class="promptitem">🧼 <b>Clean professional</b><button class="btn secondary" data-copy="Make this a clean professional portrait with balanced studio lighting, natural skin texture, a tidy background, and realistic colors. Do not change the person's identity or facial structure.">Use</button><br><span class="muted">Polished, realistic portrait</span></div>
-  <div class="promptitem">🌃 <b>Night city aesthetic</b><button class="btn secondary" data-copy="Create a tasteful night-city cinematic look with soft neon reflections, controlled highlights, realistic shadows, and crisp details. Keep the subject's identity unchanged.">Use</button><br><span class="muted">Urban neon atmosphere</span></div>
-  <div class="promptitem">📸 <b>Editorial fashion</b><button class="btn secondary" data-copy="Give this photo a modern editorial photography style with elegant composition, soft directional light, refined color grading, and realistic detail. Preserve the subject's identity.">Use</button><br><span class="muted">Magazine-inspired finish</span></div>
- </div>
-</section>
-<div class="footer">Aadesh Photo Studio · Local edits happen on your device · No account required</div>
+<footer>Aadesh Photo Studio · Free Local Photo Editor</footer>
 </main>
+
 <script>
-const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d');
-let img=null,base=null,rotation=0,flip=false,preset='original';
-const sliders=['brightness','contrast','saturate','warmth','blur'];
-const defaults={brightness:100,contrast:100,saturate:100,warmth:0,blur:0};
-function setDefaults(){sliders.forEach(k=>{$(k).value=defaults[k];$(k+'Val').textContent=k==='warmth'?0:k==='blur'?'0px':defaults[k]+'%'});rotation=0;flip=false;preset='original';document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x.dataset.preset==='original'))}
-function values(){return Object.fromEntries(sliders.map(k=>[k,+$(k).value]))}
-function render(){
- if(!img)return;const v=values(),p={
- original:{},cinematic:{brightness:94,contrast:128,saturate:82,warmth:8,blur:0},
- warm:{brightness:108,contrast:108,saturate:112,warmth:24,blur:0},
- cool:{brightness:104,contrast:110,saturate:92,warmth:-22,blur:0},
- bw:{brightness:102,contrast:125,saturate:0,warmth:0,blur:0},
- vivid:{brightness:105,contrast:115,saturate:145,warmth:3,blur:0}
- }[preset]||{};
- let w=img.naturalWidth,h=img.naturalHeight;if(rotation%180!==0)[w,h]=[h,w];
- const max=1800,scale=Math.min(1,max/Math.max(w,h));canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
- ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rotation*Math.PI/180);ctx.scale(flip?-1:1,1);
- ctx.filter=`brightness(${v.brightness*p.brightness/100||v.brightness}%) contrast(${v.contrast*p.contrast/100||v.contrast}%) saturate(${v.saturate*(p.saturate??100)/100}%) blur(${v.blur}px)`;
- const iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;ctx.drawImage(img,-iw/2,-ih/2,iw,ih);ctx.restore();ctx.filter='none';
- const warmth=Math.max(-50,Math.min(50,v.warmth+(p.warmth||0)));
- if(warmth!==0){ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle=warmth>0?`rgba(255,150,45,${Math.abs(warmth)/180})`:`rgba(45,130,255,${Math.abs(warmth)/220})`;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}
+const $=id=>document.getElementById(id);
+const canvas=$('canvas');
+const ctx=canvas.getContext('2d');
+
+let img=null,rotation=0,flip=false,original=false;
+let preset='original';
+
+const defaults={
+brightness:100,contrast:100,saturation:100,
+warmth:0,blur:0,vignette:0
+};
+
+const looks={
+original:{},
+cinematic:{brightness:94,contrast:125,saturation:80,warmth:9},
+hollywood:{brightness:105,contrast:135,saturation:115,warmth:12},
+warm:{brightness:108,contrast:108,saturation:115,warmth:25},
+cool:{brightness:105,contrast:115,saturation:95,warmth:-25},
+bw:{brightness:102,contrast:125,saturation:0,warmth:0},
+vivid:{brightness:105,contrast:115,saturation:150,warmth:4},
+soft:{brightness:110,contrast:95,saturation:105,warmth:10,blur:.5}
+};
+
+function getValues(){
+let v={};
+Object.keys(defaults).forEach(k=>v[k]=Number($(k).value));
+return v;
 }
-$('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Please choose an image.');const url=URL.createObjectURL(f);img=new Image();img.onload=()=>{$('previewWrap').style.display='block';$('fileInfo').textContent=f.name+' · '+img.naturalWidth+' × '+img.naturalHeight;setDefaults();render();URL.revokeObjectURL(url)};img.src=url});
-sliders.forEach(k=>$(k).addEventListener('input',()=>{$(k+'Val').textContent=k==='warmth'?$(k).value:k==='blur'?$(k).value+'px':$(k).value+'%';render()}));
-document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{preset=b.dataset.preset;const map={original:defaults,cinematic:{brightness:94,contrast:128,saturate:82,warmth:8,blur:0},warm:{brightness:108,contrast:108,saturate:112,warmth:24,blur:0},cool:{brightness:104,contrast:110,saturate:92,warmth:-22,blur:0},bw:{brightness:102,contrast:125,saturate:0,warmth:0,blur:0},vivid:{brightness:105,contrast:115,saturate:145,warmth:3,blur:0}};sliders.forEach(k=>{$(k).value=map[preset][k];$(k+'Val').textContent=k==='warmth'?map[preset][k]:k==='blur'?map[preset][k]+'px':map[preset][k]+'%'});document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x===b));render()}));
-$('resetBtn').onclick=()=>{setDefaults();render()};$('flipBtn').onclick=()=>{flip=!flip;render()};$('rotateBtn').onclick=()=>{rotation=(rotation+90)%360;render()};
-$('downloadBtn').onclick=()=>{if(!img)return;canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='aadesh-photo-studio-edit.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/jpeg',.94)};
-$('copyPrompt').onclick=async()=>{const t=$('prompt').value.trim();if(!t)return alert('Write a prompt first.');try{await navigator.clipboard.writeText(t);$('copyPrompt').textContent='Copied ✓';setTimeout(()=>$('copyPrompt').textContent='Copy AI prompt',1800)}catch(e){$('prompt').select();alert('Select and copy your prompt.') }};
-$('openChatGPT').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener');
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.copy;$('prompt').scrollIntoView({behavior:'smooth',block:'center'})});
+
+function draw(){
+if(!img)return;
+
+const v=getValues();
+const ratio=$('crop').value;
+let w=img.naturalWidth,h=img.naturalHeight;
+
+if(ratio!=='original'){
+const r=Number(ratio);
+if(w/h>r)w=h*r;
+else h=w/r;
+}
+
+let sw=img.naturalWidth,sh=img.naturalHeight;
+let sx=(sw-w)/2,sy=(sh-h)/2;
+
+let cw=rotation%180? h:w;
+let ch=rotation%180? w:h;
+const scale=Math.min(1,1800/Math.max(cw,ch));
+canvas.width=Math.round(cw*scale);
+canvas.height=Math.round(ch*scale);
+
+ctx.save();
+ctx.translate(canvas.width/2,canvas.height/2);
+ctx.rotate(rotation*Math.PI/180);
+ctx.scale(flip?-1:1,1);
+
+if(original){
+ctx.filter='none';
+}else{
+ctx.filter=`brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturation}%) blur(${v.blur}px)`;
+}
+
+ctx.drawImage(img,sx,sy,w,h,-w*scale/2,-h*scale/2,w*scale,h*scale);
+ctx.restore();
+ctx.filter='none';
+
+if(!original&&!canvas.width===0){
+if(v.warmth!==0){
+ctx.save();
+ctx.globalCompositeOperation='soft-light';
+ctx.fillStyle=v.warmth>0?
+`rgba(255,145,45,${v.warmth/180})`:
+`rgba(45,130,255,${Math.abs(v.warmth)/180})`;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.restore();
+}
+
+if(v.vignette>0){
+const g=ctx.createRadialGradient(
+canvas.width/2,canvas.height/2,
+canvas.width*.15,
+canvas.width/2,canvas.height/2,
+canvas.width*.72
+);
+g.addColorStop(0,'transparent');
+g.addColorStop(1,`rgba(0,0,0,${v.vignette/130})`);
+ctx.fillStyle=g;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+}
+}
+
+function reset(){
+Object.keys(defaults).forEach(k=>{
+$(k).value=defaults[k];
+$(k+'Val').textContent=defaults[k];
+});
+$('crop').value='original';
+rotation=0;flip=false;preset='original';
+original=false;
+document.querySelectorAll('.preset').forEach(b=>
+b.classList.toggle('active',b.dataset.p==='original'));
+draw();
+}
+
+$('photo').addEventListener('change',e=>{
+const f=e.target.files[0];
+if(!f)return;
+if(!f.type.startsWith('image/'))return alert('Choose an image.');
+const url=URL.createObjectURL(f);
+const next=new Image();
+next.onload=()=>{
+img=next;
+$('preview').style.display='block';
+$('info').textContent=f.name+' · '+img.naturalWidth+' × '+img.naturalHeight;
+reset();
+URL.revokeObjectURL(url);
+};
+next.onerror=()=>alert('Could not load this image.');
+next.src=url;
+});
+
+Object.keys(defaults).forEach(k=>{
+$(k).addEventListener('input',()=>{
+$(k+'Val').textContent=$(k).value;
+original=false;
+$('compare').textContent='Show Original';
+draw();
+});
+});
+
+document.querySelectorAll('.preset').forEach(b=>{
+b.addEventListener('click',()=>{
+preset=b.dataset.p;
+resetPreset();
+});
+});
+
+function resetPreset(){
+const p=looks[preset];
+Object.keys(defaults).forEach(k=>{
+$(k).value=p[k]??defaults[k];
+$(k+'Val').textContent=$(k).value;
+});
+original=false;
+$('compare').textContent='Show Original';
+document.querySelectorAll('.preset').forEach(b=>
+b.classList.toggle('active',b.dataset.p===preset));
+draw();
+}
+
+$('crop').onchange=()=>{original=false;draw()};
+$('rotate').onclick=()=>{rotation=(rotation+90)%360;original=false;draw()};
+$('flip').onclick=()=>{flip=!flip;original=false;draw()};
+$('reset').onclick=reset;
+
+$('compare').onclick=()=>{
+if(!img)return;
+original=!original;
+$('compare').textContent=original?'Show Edited':'Show Original';
+draw();
+};
+
+async function saveImage(destination){
+if(!img)return alert('Upload a photo first.');
+
+$('status').textContent='Preparing your edited photo...';
+
+canvas.toBlob(async blob=>{
+if(!blob){
+$('status').textContent='Could not export image.';
+return;
+}
+
+const file=new File([blob],'aadesh-photo-studio.jpg',{type:'image/jpeg'});
+
+try{
+if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({
+files:[file],
+title:'Aadesh Photo Studio',
+text:'My edited photo'
+});
+$('status').textContent='Share sheet opened. Choose Save Image or Save to Files.';
+}else{
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='aadesh-photo-studio.jpg';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),3000);
+$('status').textContent='Image downloaded. Open it and use the Share option to save.';
+}
+}catch(e){
+if(e.name!=='AbortError'){
+$('status').textContent='Save was not completed. Try again.';
+}
+}
+},'image/jpeg',.95);
+}
+
+$('photos').onclick=()=>saveImage('photos');
+$('files').onclick=()=>saveImage('files');
+
+$('copy').onclick=async()=>{
+const t=$('prompt').value.trim();
+if(!t)return alert('Write a prompt first.');
+try{
+await navigator.clipboard.writeText(t);
+alert('Prompt copied!');
+}catch(e){
+$('prompt').select();
+alert('Select and copy the prompt.');
+}
+};
 </script>
-</body></html>
+</body>
+</html>
